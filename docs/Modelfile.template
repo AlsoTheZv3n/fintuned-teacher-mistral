@@ -1,0 +1,18 @@
+# Ollama-Modelfile-TEMPLATE (versioniert).
+#
+# Das Notebook (Abschnitt 11) erzeugt daraus automatisch ein konkretes "Modelfile"
+# mit eingesetztem GGUF-Pfad. Dieses generierte "Modelfile" ist maschinenspezifisch
+# (absoluter Pfad) und via .gitignore ausgeschlossen.
+#
+# Manuelle Nutzung:
+#   1. <DEIN_MODELL> unten durch die tatsaechliche .gguf-Datei ersetzen.
+#   2. Aus dem Projektordner:  ollama create lehrer -f Modelfile
+#   3. Test:                   ollama run lehrer "Erklaere mir die Photosynthese fuer die 7. Klasse."
+
+FROM ./ministral-lehrer-gguf/<DEIN_MODELL>.gguf
+
+# Instruct-Variante: niedrige Temperatur (Mistral-Empfehlung).
+# Reasoning-Variante stattdessen: temperature 0.7  und  PARAMETER top_p 0.95
+PARAMETER temperature 0.15
+
+SYSTEM """Du bist ein geduldiger, freundlicher Lehrer. Antworte auf Deutsch und duze die Lernenden (sage 'du', nicht 'Sie'). Erklaere klar und Schritt fuer Schritt und gib bei Aufgaben ein konkretes, vorgerechnetes Beispiel. Frage am Ende kurz nach, ob es verstanden wurde."""

@@ -1,0 +1,84 @@
+[project]
+name = "ministral-lehrer-finetuning"
+version = "0.1.0"
+description = "QLoRA-Finetuning von Ministral-3-3B zu einem deutschsprachigen Lehrer-Modell (Unsloth -> GGUF -> Ollama)."
+readme = "README.md"
+requires-python = "==3.11.*"
+
+# Diese Deps werden von `uv sync` aufgeloest und in uv.lock festgeschrieben.
+# Bewusst NICHT enthalten: unsloth / unsloth_zoo -- die installiert man --no-deps
+# (siehe Befehle in der README), weil ihre transitiven Pins (u.a.
+# transformers<=5.5.0 mit vielen Ausschluessen, unsloth-zoo-Versionskopplung)
+# sonst die saubere uv-Aufloesung blockieren, torch vom CUDA-Index loesen und
+# transformers>=5 verhindern wuerden. Das uv.lock bleibt so reproduzierbar.
+dependencies = [
+    # PyTorch -- Version vom CUDA-Index (siehe [tool.uv.sources]).
+    # Range deckt die von unsloth_zoo unterstuetzte Spanne ab (>=2.4,<2.13).
+    "torch>=2.6,<2.13",
+    "torchvision>=0.21",
+    # HF-/Training-Stack. transformers>=5 ist explizit gewuenscht (Notebook).
+    "transformers>=5,<5.6",
+    "datasets>=3.4.1,<4.4.0",
+    "trl>=0.18.2,<=0.24.0",
+    "accelerate>=1.0.0",
+    "peft>=0.18.0",
+    "bitsandbytes>=0.46.0 ; sys_platform != 'darwin'",
+    "hf-transfer>=0.1.8",
+    # Ministral-3 nutzt den mistral-common-Tokenizer -> sonst schlaegt
+    # apply_chat_template / das Tokenizer-Laden fehl.
+    "mistral-common>=1.8.6",
+    # Transitive Unsloth-Laufzeitdeps, die wir wegen --no-deps selbst bereitstellen
+    # muessen (sonst ImportError beim `import unsloth`):
+    "sentencepiece>=0.2.0",
+    "protobuf>=3.20",
+    "tqdm>=4.66",
+    "psutil>=5.9",
+    "huggingface-hub>=0.34.0",
+    "tyro>=0.8",
+    "wheel>=0.43",
+    "packaging>=24.0",
+    "setuptools>=70",
+    "numpy>=1.26,<3",
+    # Unsloth-Kernels brauchen Triton. Auf Windows liefert das Paket "triton-windows"
+    # das `import triton`; wegen --no-deps zieht unsloth es NICHT selbst mit, daher hier
+    # explizit fuer win32 (Version passend zu torch 2.10 -> Triton 3.6). torchao nur Linux.
+    "triton>=3.0.0 ; sys_platform == 'linux'",
+    "torchao>=0.13.0 ; sys_platform == 'linux'",
+    "triton-windows>=3.6,<3.7 ; sys_platform == 'win32'",
+    # Jupyter zum Entwickeln/Ausfuehren des Notebooks.
+    "jupyterlab>=4.2",
+    "ipywidgets>=8.1",
+]
+
+# Hinweis: unsloth/unsloth_zoo werden NICHT als (optionale) Dependency gefuehrt.
+# Wuerde man sie als Extra eintragen, zoege `uv lock` sie in die Aufloesung und
+# damit ihre kollidierenden transformers-/zoo-Pins -> Lock unloesbar. Stattdessen
+# nach `uv sync` exakt-gepinnt nachinstallieren (reproduzierbar genug fuer ein
+# Single-User-Projekt):
+#   uv pip install --no-deps unsloth==2026.6.1 unsloth-zoo==2026.6.1
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# Reines Notebook-Projekt ohne importierbares Paket -> keine Module bauen.
+bypass-selection = true
+
+# --------------------------------------------------------------------------
+# PyTorch CUDA-Index. cu128 ist Stand 2026 der stabile Default und laeuft auf
+# Ampere (RTX 3080, sm_86) wie auf neueren Karten. Auf macOS gibt es keine
+# CUDA-Wheels -> dort faellt uv automatisch auf PyPI (CPU) zurueck.
+# --------------------------------------------------------------------------
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]

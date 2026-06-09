@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  Wenn du dieses Projekt nutzt, zitiere bitte zusaetzlich die zugrundeliegenden
+  Trainingsdatensaetze (siehe DATENQUELLEN.md).
+title: "Ministral-3-3B Lehrer-Finetuning"
+abstract: >-
+  QLoRA-Finetuning von Ministral-3-3B zu einem deutschsprachigen Lehrer-Modell
+  (Unsloth -> GGUF -> Ollama), lokal auf einer RTX 3080.
+authors:
+  - alias: sweidenmann
+license: MIT
+version: 0.1.0
+references:
+  - type: article
+    title: "Crowdsourcing Multiple Choice Science Questions"
+    authors:
+      - family-names: Welbl
+        given-names: Johannes
+      - family-names: Liu
+        given-names: "Nelson F."
+      - family-names: Gardner
+        given-names: Matt
+    year: 2017
+    notes: "arXiv:1707.06209 (SciQ-Datensatz)"
+  - type: article
+    title: "Training Verifiers to Solve Math Word Problems"
+    authors:
+      - family-names: Cobbe
+        given-names: Karl
+      - family-names: Kosaraju
+        given-names: Vineet
+    year: 2021
+    notes: "arXiv:2110.14168 (GSM8K-Datensatz)"
+  - type: conference-paper
+    title: >-
+      EXAMS: A Multi-Subject High School Examinations Dataset for Cross-Lingual
+      and Multilingual Question Answering
+    authors:
+      - family-names: Hardalov
+        given-names: Momchil
+      - family-names: Mihaylov
+        given-names: Todor
+      - family-names: Nakov
+        given-names: Preslav
+    year: 2020
+    notes: "arXiv:2011.03080, EMNLP 2020 (EXAMS-Datensatz)"

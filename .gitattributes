@@ -1,0 +1,10 @@
+# Zeilenenden normalisieren (Projekt wird auf Windows entwickelt -> LF im Repo).
+* text=auto eol=lf
+
+# Notebooks als Text mit LF, damit Diffs/Merges stabil bleiben.
+*.ipynb text eol=lf
+
+# Binaerartefakte (falls sie doch mal eingecheckt werden, nicht als Text behandeln).
+*.gguf binary
+*.safetensors binary
+*.bin binary

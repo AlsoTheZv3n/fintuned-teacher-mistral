@@ -1,0 +1,62 @@
+# --- Python / uv ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Umgebungsvariablen / Secrets ---
+.env
+.env.local
+*.local
+
+# --- Hugging Face / Caches ---
+.cache/
+hf_cache/
+.huggingface/
+
+# --- Modell- & Trainings-Artefakte (Notebook output_dir = "ministral-lehrer") ---
+ministral-lehrer/
+ministral-lehrer-lora/
+ministral-lehrer-merged/
+ministral-lehrer-gguf/
+*.gguf
+*.safetensors
+*.bin
+checkpoint-*/
+runs/
+wandb/
+# Unsloth-Kernel-Cache, beim Training automatisch regeneriert:
+unsloth_compiled_cache/
+
+# --- Generiertes Ollama-Modelfile (versioniert ist nur Modelfile.template) ---
+/Modelfile
+
+# --- llama.cpp-Build (GGUF-Export kompiliert lokal) ---
+llama.cpp/
+
+# --- Headless-Lauf (train.ps1) / Export ---
+*.executed.ipynb
+train.log
+merge.log
+convert.log
+_train_run.*
+# Aus dem Docker-Image extrahierte llama.cpp-Konverter-Tools (von export_gguf.ps1, regenerierbar)
+_llamacpp/
+
+# --- temporaere Diagnose-/Hilfsdateien ---
+test_inference.*
+
+# --- Human-Testing / Eval (Chat-Logs + Reports) ---
+chats/
+eval_results/
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Bewusst NICHT ignoriert (gehoeren ins Repo):
+#   uv.lock  pyproject.toml  .python-version  *.ipynb  Modelfile.template
